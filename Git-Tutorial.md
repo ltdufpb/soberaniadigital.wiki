@@ -90,5 +90,126 @@ Combina ramificações mantendo o histórico original. Ele cria *commits de merg
 Reaplica os commits de uma branch sobre outra. Ele "move" a branch para o topo da branch base, criando um histórico linear e mais limpo. Este processo reescreve o histórico (altera os hashes dos commits), por isso deve ser usado com cautela em branches compartilhados.
 * **Exemplo de cenário:** Você está na `feature-login` e a `main` foi atualizada por outros desenvolvedores. Você usa `git rebase main` (enquanto está na "feature-login"). O Git "move" seus commits da "feature-login" para o topo da `main` atualizada, deixando o histórico linear, como se você tivesse começado seu trabalho a partir da `main` mais recente.
 
-### Slides com apresentação simples do conteúdo
+## Exemplos
+
+#### 1. Preparação: Obtendo o Projeto
+
+Gerar um cópia local do repositório para começar a trabalhar.
+
+* **Ferramenta:** `git clone`
+* **Exemplo de Uso:**
+    ```bash
+    # 1. Clona o repositório remoto para uma pasta local.
+    git clone [https://github.com/usuario/meu-projeto.git](https://github.com/usuario/meu-projeto.git)
+    cd meu-projeto
+    ```
+* **Progressão:** Este é o ponto de partida. Agora tem o código e todo o seu histórico.
+
+#### 2. Desenvolvimento: Criando a Funcionalidade
+
+Você não deve trabalhar diretamente na branch `main`. Crie sua própria "ramificação" para a funcionalidade de login.
+
+* **Ferramentas:** `git checkout -b`, `git add`, `git commit`
+* **Exemplo de Uso:**
+    ```bash
+    # 1. Cria UMA NOVA branch chamada 'feature-login' e MUDA para ela.
+    git checkout -b feature-login
+
+    # 2. Agora cria os arquivos (ex: login.html, login.css)...
+
+    # 3. Adiciona os novos arquivos à "área de preparo" (Staging).
+    git add .
+
+    # 4. Salva um "snapshot" (um commit) do seu trabalho no histórico local.
+    git commit -m "Adiciona estrutura inicial da página de login"
+    ```
+* **Progressão:** Usou `checkout -b` para se isolar da `main`. Ela trabalhou e usou `add` e `commit` para salvar seu progresso localmente em sua branch.
+
+#### 3. Sincronização: Atualizando com a Equipe
+
+Enquanto trabalhava, outro desenvolvedor atualizou a branch `main` com uma correção de bug. Você precisa trazer essa correção para sua branch antes de continuar.
+
+* **Ferramentas:** `git checkout`, `git pull`, `git rebase` (ou `git merge`)
+* **Exemplo de Uso:**
+    ```bash
+    # 1. Volta para a branch principal.
+    git checkout main
+    
+    # 2. Baixa e mescla as atualizações do servidor (o commit de Bruno).
+    git pull origin main
+    
+    # 3. Volta para sua branch de trabalho.
+    git checkout feature-login
+    
+    # 4. Reaplica seus commits (o "login inicial") SOBRE a 'main' atualizada.
+    # Isso mantém o histórico linear e limpo.
+    git rebase main
+    
+    # (Alternativa: 'git merge main' faria a mesma coisa,
+    # mas criando um "commit de merge" extra).
+    ```
+* **Progressão:** Você usou `pull` para obter atualizações externas e `rebase` para colocar seu trabalho "em dia" com a branch principal, resolvendo possíveis conflitos antes de enviar seu código.
+
+#### 4. Compartilhamento: Enviando para Revisão
+
+Você terminou a funcionalidade de login e quer que ela seja integrada ao projeto principal.
+
+* **Ferramenta:** `git push`
+* **Exemplo de Uso:**
+    ```bash
+    # Envia sua branch 'feature-login' para o repositório remoto (origin).
+    git push origin feature-login
+    ```
+* **Progressão:** O comando `push` torna sua branch local visível para outros no servidor. Agora ela pode abrir um *Pull Request* (como descrito no seu fluxo de trabalho no Bloco 1), pedindo para mesclar `feature-login` na `main`.
+
+#### 5. Recuperação (Cenário A): Desfazendo um Erro *Local*
+
+Antes de dar `push`, Você percebe que seu último commit está completamente errado e quer apagá-lo (e às suas alterações).
+
+* **Ferramenta:** `git reset`
+* **Exemplo de Uso:**
+    ```bash
+    # 1. Você ainda está na 'feature-login' e não deu 'push'.
+    
+    # 2. Desfaz o último commit E descarta todas as alterações
+    # nos arquivos que ele continha (cuidado: ação destrutiva).
+    git reset --hard HEAD~1
+    ```
+* **Progressão:** `reset` é usado para corrigir erros *locais* antes que eles sejam compartilhados com a equipe.
+
+#### 6. Recuperação (Cenário B): Desfazendo um Erro *Público*
+
+A funcionalidade de login (commit `0a1b2c3d`) foi mesclada na `main`, mas descobriu-se que você quebrou o layout. O histórico *não pode* ser reescrito (com `reset`) porque já é público.
+
+* **Ferramenta:** `git revert`
+* **Exemplo de Uso:**
+    ```bash
+    # 1. Garante que está na 'main' e atualizado.
+    git checkout main
+    git pull origin main
+    
+    # 2. CRIA UM NOVO COMMIT que é o oposto exato do commit que causou o bug.
+    git revert 0a1b2c3d
+    
+    # 3. Envia o commit de reversão para o servidor, corrigindo o bug.
+    git push origin main
+    ```
+* **Progressão:** `revert` é a maneira segura de desfazer alterações em um histórico público, pois ele *adiciona* um novo commit (a reversão) em vez de apagar o commit antigo.
+
+#### 7. Limpeza: Removendo a Branch
+
+O seu trabalho foi concluído e mesclado. A `feature-login` não é mais necessária.
+
+* **Ferramenta:** `git branch -d`
+* **Exemplo de Uso:**
+    ```bash
+    # 1. Volta para a 'main'.
+    git checkout main
+    
+    # 2. Apaga a branch local 'feature-login'.
+    git branch -d feature-login
+    ```
+* **Progressão:** Este comando finaliza o ciclo de vida da feature, mantendo o repositório local limpo.
+
+## Slides com apresentação simples do conteúdo
 [Git-Slides.pdf](https://github.com/user-attachments/files/23242599/Git.1.pdf)
