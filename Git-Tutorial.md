@@ -113,8 +113,6 @@ A funcionalidade de login (commit `0a1b2c3d`) foi mesclada na `main`, mas descob
 
 O seu trabalho foi concluído e mesclado. A `feature-login` não é mais necessária.
 
-## Referência de comandos
-
 * **Ferramenta:** `git branch -d`
 * **Exemplo de Uso:**
     ```bash
@@ -126,7 +124,9 @@ O seu trabalho foi concluído e mesclado. A `feature-login` não é mais necess�
     ```
 * **Progressão:** Este comando finaliza o ciclo de vida da feature, mantendo o repositório local limpo.
 
-## Funções Básicas do Git
+## Referência de comandos
+
+### Funções Básicas do Git
 
 #### Clonar repositório remoto
 * **Comando:** `git clone URL`
