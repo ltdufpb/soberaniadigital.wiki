@@ -113,6 +113,8 @@ A funcionalidade de login (commit `0a1b2c3d`) foi mesclada na `main`, mas descob
 
 O seu trabalho foi concluído e mesclado. A `feature-login` não é mais necessária.
 
+## Referência de comandos
+
 * **Ferramenta:** `git branch -d`
 * **Exemplo de Uso:**
     ```bash
@@ -146,8 +148,6 @@ O seu trabalho foi concluído e mesclado. A `feature-login` não é mais necess�
 * **Exemplo de uso:** `git commit -m "Corrige bug na página de login"`
 
 ---
-
-## Referência de comandos
 
 ### Gerenciamento de Branches
 
