@@ -147,7 +147,9 @@ O seu trabalho foi concluído e mesclado. A `feature-login` não é mais necess�
 
 ---
 
-## Gerenciamento de Branches
+## Referência de comandos
+
+### Gerenciamento de Branches
 
 #### Listar, criar ou remover branches
 * **Comando:** `git branch <nome_da_branch>` (para criar)
